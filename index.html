@@ -495,7 +495,6 @@ song.addEventListener("canplay", ()=>{ songOk = true; }, {once:true});
 song.addEventListener("error", ()=>{ mbtn.remove(); });
 song.addEventListener("play", ()=>{ mbtn.classList.add("playing"); mbtn.textContent="♪"; mbtn.setAttribute("aria-label","Pause music"); });
 song.addEventListener("pause", ()=>{ mbtn.classList.remove("playing"); mbtn.textContent="▶"; mbtn.setAttribute("aria-label","Play music"); });
-song.addEventListener("ended", ()=>{ song.currentTime = 0; });
 mbtn.addEventListener("click", ()=>{ song.paused ? song.play() : song.pause(); });
 function startSong(){ song.volume = 0.85; song.play().then(()=>mbtn.classList.add("show")).catch(()=>{}); }
 
