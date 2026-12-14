@@ -35,7 +35,7 @@
 /* where the browser can draw true continuous (squircle) corners, use them; they read smaller, so the radii grow */
 @supports (corner-shape:squircle){
   :root{--r-xl:56px;--r-lg:46px;--r-md:34px;--r-sm:24px}
-  .card,.ev,.ev .pic,.box,.who,.who::after,.cd div,.knock .tag,.mini,.mini video,.mini .strip,.ornate::before,.manuhar{corner-shape:squircle}
+  .card,.ev,.ev .pic,.box,.who,.who::after,.cd div,.knock .tag,.mini,.mini video,.mini img,.mini .strip,.ornate::before,.manuhar{corner-shape:squircle}
   .couple-art,.couple-art video{corner-shape:round}  /* the arched window stays a true arch */
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,7 +73,7 @@ img{max-width:100%;display:block}
 
 /* Garhwal-miniature frame (hashiya): vine border, gold and black rules */
 .mini{--b:16px;padding:var(--b);border-radius:var(--r-md);background:#8e1a1e url(art/vine.svg) 0 0/var(--b) var(--b) round;box-shadow:inset 0 0 0 2px var(--brass),inset 0 0 0 4px #2a0d0d}
-.mini video,.mini .strip{box-shadow:0 0 0 2px #e8c46a,0 0 0 3.5px #2a0d0d;border-radius:calc(var(--r-md) - var(--b) + 4px)}
+.mini video,.mini img,.mini .strip{box-shadow:0 0 0 2px #e8c46a,0 0 0 3.5px #2a0d0d;border-radius:calc(var(--r-md) - var(--b) + 4px)}
 
 /* ornate panel: double rule with Aipan corners */
 .ornate::before{content:"";position:absolute;inset:var(--oi,8px);border:1px solid rgba(184,134,46,.75);pointer-events:none;border-radius:calc(var(--ro,var(--r-lg)) - var(--oi,8px));
@@ -219,7 +219,7 @@ section{padding:var(--pad) 20px;position:relative}
 .ev{position:relative;background:#fffaf0 url(art/paper.svg);border-radius:var(--r-lg);padding:10px;box-shadow:0 0 0 1px rgba(184,134,46,.45),var(--lift);display:flex;flex-direction:column;min-width:0}
 .ev .pic{position:relative;aspect-ratio:3/2;min-width:0;border-radius:calc(var(--r-lg) - 10px)}
 /* video is taken out of flow so its 768px intrinsic width can never size the card (iOS Safari) */
-.ev .pic video{position:absolute;top:var(--b);left:var(--b);width:calc(100% - 2 * var(--b));height:calc(100% - 2 * var(--b));display:block;object-fit:cover;background:#2a1a2e;border-radius:calc(var(--r-lg) - 10px - var(--b) + 4px)}
+.ev .pic :is(video,img){position:absolute;top:var(--b);left:var(--b);width:calc(100% - 2 * var(--b));height:calc(100% - 2 * var(--b));display:block;object-fit:cover;background:#2a1a2e;border-radius:calc(var(--r-lg) - 10px - var(--b) + 4px)}
 /* date in a jharokha (arched window) */
 .ev .badge{position:absolute;top:22px;left:22px;background:var(--geru);color:var(--rice);border:2px solid var(--haldi);border-radius:34px 34px 5px 5px;
   padding:13px 11px 6px;min-width:58px;text-align:center;line-height:1.05;box-shadow:0 4px 12px rgba(0,0,0,.35)}
@@ -229,6 +229,7 @@ section{padding:var(--pad) 20px;position:relative}
 .ev .hi{color:var(--genda);font-size:clamp(26px,1vw + 20px,32px);line-height:1.2}
 .ev.haldi .hi{color:#c88a00}
 .ev.cocktail .hi{color:#3d6b45}
+.ev.vidaai .hi{color:#33408a}
 .ev h3{font-size:clamp(25px,1vw + 19px,30px);font-weight:600;color:var(--geru);line-height:1.1}
 .ev .divider{width:130px;height:17px;margin:8px auto 6px}
 .ev .day{font-weight:700}
@@ -292,7 +293,7 @@ footer p{opacity:.9}
   .who{padding:28px 20px 24px}
   .who .p{font-size:18px}
   .who .from{font-size:21px}
-  .events{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1200px;gap:28px}
+  .events{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;gap:28px}
   .ev{flex-direction:column}
   .ev .pic{flex:none;aspect-ratio:3/2;min-height:0}
   .ev .body{padding:16px 10px 8px;justify-content:flex-start}
@@ -334,7 +335,7 @@ footer p{opacity:.9}
   </div>
 </div>
 <div id="petals" aria-hidden="true"></div>
-<audio id="song" preload="auto" src="audio/song.mp3"></audio>
+<audio id="song" preload="auto" loop src="audio/song.mp3"></audio>
 <button id="music" aria-label="Pause music" title="Music">♪</button>
 
 <!-- ============ Hero ============ -->
@@ -401,7 +402,6 @@ footer p{opacity:.9}
   <div class="mini reveal"><div class="strip" role="img" aria-label="Illustrated Garhwali baraat with dhol, damau and doli"></div></div>
   <div class="cap">
     <div class="hi dev">ढोल-दमाऊ बजेंगे, बारात सजेगी</div>
-    <p>The dhol-damau will play, and the baraat <span class="nowrap">will set out</span></p>
   </div>
 </section>
 
@@ -487,7 +487,9 @@ const EVENTS = [
   {cls:"haldi", vid:"motion/haldi.mp4", poster:"motion/haldi-poster.webp", hi:"हल्दी", name:"Haldi", d:"3", mon:"Mar",
    day:"Wednesday, 3 March 2027", time:"10:00 AM onwards", start:"20270303T100000", end:"20270303T140000"},
   {cls:"vivah", vid:"motion/vivah.mp4", poster:"motion/vivah-poster.webp", hi:"शुभ विवाह", name:"Wedding", d:"3", mon:"Mar",
-   day:"Wednesday, 3 March 2027", time:"8:00 PM onwards", start:"20270303T200000", end:"20270304T020000"}
+   day:"Wednesday, 3 March 2027", time:"8:00 PM onwards", start:"20270303T200000", end:"20270304T040000"},
+  {cls:"vidaai", img:"art/vidaai.webp", hi:"तारों की छाँव में विदाई", name:"Vidaai", d:"4", mon:"Mar",
+   day:"Thursday, 4 March 2027", time:"4:00 AM", start:"20270304T040000", end:"20270304T050000"}
 ];
 
 function gcal(e){
@@ -510,7 +512,9 @@ const box = document.getElementById("events");
 EVENTS.forEach((e,i)=>{
   const el = document.createElement("article");
   el.className = "ev reveal " + e.cls;
-  el.innerHTML = `<div class="pic mini"><video class="loop" muted playsinline loop preload="none" poster="${e.poster}" data-src="${e.vid}" aria-label="${e.name} painting"></video>
+  const art = e.img ? `<img src="${e.img}" alt="${e.name} painting" loading="lazy" decoding="async">`
+    : `<video class="loop" muted playsinline loop preload="none" poster="${e.poster}" data-src="${e.vid}" aria-label="${e.name} painting"></video>`;
+  el.innerHTML = `<div class="pic mini">${art}
       <div class="badge"><b>${e.d}</b><span>${e.mon}</span></div></div>
     <div class="body"><div class="hi dev">${e.hi}</div><h3>${e.name}</h3>
       <svg class="divider" aria-hidden="true"><use href="#lotus"/></svg>
@@ -534,6 +538,7 @@ Mrs. Sunita Rawat & Mr. Devender Singh Rawat invite you to the wedding of their 
 🍸 Cocktail – Tue, 2 March, 7:00 PM onwards
 💛 Haldi – Wed, 3 March, 10:00 AM onwards
 🪔 Wedding – Wed, 3 March, 8:00 PM onwards
+✨ Vidaai – Thu, 4 March, 4:00 AM
 
 📍 Forest Nest Farm Stay, Dehradun
 📞 Devender Singh Rawat – 95820 58600
