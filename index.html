@@ -35,7 +35,7 @@
 /* where the browser can draw true continuous (squircle) corners, use them; they read smaller, so the radii grow */
 @supports (corner-shape:squircle){
   :root{--r-xl:56px;--r-lg:46px;--r-md:34px;--r-sm:24px}
-  .card,.ev,.ev .pic,.box,.who,.who::after,.cd div,.knock .tag,.mini,.mini video,.mini img,.mini .strip,.ornate::before,.manuhar{corner-shape:squircle}
+  .card,.ev,.ev .pic,.box,.who,.who::after,.cd div,.knock .tag,.mini,.mini video,.mini .strip,.ornate::before,.manuhar{corner-shape:squircle}
   .couple-art,.couple-art video{corner-shape:round}  /* the arched window stays a true arch */
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,7 +73,7 @@ img{max-width:100%;display:block}
 
 /* Garhwal-miniature frame (hashiya): vine border, gold and black rules */
 .mini{--b:16px;padding:var(--b);border-radius:var(--r-md);background:#8e1a1e url(art/vine.svg) 0 0/var(--b) var(--b) round;box-shadow:inset 0 0 0 2px var(--brass),inset 0 0 0 4px #2a0d0d}
-.mini video,.mini img,.mini .strip{box-shadow:0 0 0 2px #e8c46a,0 0 0 3.5px #2a0d0d;border-radius:calc(var(--r-md) - var(--b) + 4px)}
+.mini video,.mini .strip{box-shadow:0 0 0 2px #e8c46a,0 0 0 3.5px #2a0d0d;border-radius:calc(var(--r-md) - var(--b) + 4px)}
 
 /* ornate panel: double rule with Aipan corners */
 .ornate::before{content:"";position:absolute;inset:var(--oi,8px);border:1px solid rgba(184,134,46,.75);pointer-events:none;border-radius:calc(var(--ro,var(--r-lg)) - var(--oi,8px));
@@ -219,7 +219,7 @@ section{padding:var(--pad) 20px;position:relative}
 .ev{position:relative;background:#fffaf0 url(art/paper.svg);border-radius:var(--r-lg);padding:10px;box-shadow:0 0 0 1px rgba(184,134,46,.45),var(--lift);display:flex;flex-direction:column;min-width:0}
 .ev .pic{position:relative;aspect-ratio:3/2;min-width:0;border-radius:calc(var(--r-lg) - 10px)}
 /* video is taken out of flow so its 768px intrinsic width can never size the card (iOS Safari) */
-.ev .pic :is(video,img){position:absolute;top:var(--b);left:var(--b);width:calc(100% - 2 * var(--b));height:calc(100% - 2 * var(--b));display:block;object-fit:cover;background:#2a1a2e;border-radius:calc(var(--r-lg) - 10px - var(--b) + 4px)}
+.ev .pic video{position:absolute;top:var(--b);left:var(--b);width:calc(100% - 2 * var(--b));height:calc(100% - 2 * var(--b));display:block;object-fit:cover;background:#2a1a2e;border-radius:calc(var(--r-lg) - 10px - var(--b) + 4px)}
 /* date in a jharokha (arched window) */
 .ev .badge{position:absolute;top:22px;left:22px;background:var(--geru);color:var(--rice);border:2px solid var(--haldi);border-radius:34px 34px 5px 5px;
   padding:13px 11px 6px;min-width:58px;text-align:center;line-height:1.05;box-shadow:0 4px 12px rgba(0,0,0,.35)}
@@ -234,10 +234,17 @@ section{padding:var(--pad) 20px;position:relative}
 .ev .divider{width:130px;height:17px;margin:8px auto 6px}
 .ev .day{font-weight:700}
 .ev .time{font-weight:700;color:var(--genda)}
-.ev .where{font-style:italic;color:#6a3a2a;margin:2px 0 14px}
+.ev .time{margin-bottom:14px}
 .ev .acts{display:flex;gap:8px;margin-top:auto}
 .ev .acts .btn{flex:1;padding:8px 6px;font-size:15px;min-height:40px}
 
+/* venue: said once, below the events */
+.venue{max-width:600px;margin:clamp(28px,4vw,44px) auto 0}
+.venue .divider{margin:6px auto 8px}
+.venue .vn{font-size:clamp(26px,1.5vw + 18px,34px);font-weight:700;color:var(--geru);line-height:1.15;margin:0}
+.venue .vc{font-style:italic;color:#6a3a2a;margin:2px 0 10px}
+.venue .vs{font-size:16px;margin-bottom:18px}
+.venue .vs .hi{display:block;color:var(--genda);font-size:19px;margin-top:2px}
 /* contact & share */
 .info{display:grid;gap:20px;max-width:1000px;margin:0 auto}
 .box{position:relative;text-align:center;background:#fffaf0 url(art/paper.svg);border-radius:var(--r-lg);padding:38px 22px;--cn:46px;box-shadow:0 0 0 1px rgba(184,134,46,.45),var(--lift)}
@@ -335,7 +342,7 @@ footer p{opacity:.9}
   </div>
 </div>
 <div id="petals" aria-hidden="true"></div>
-<audio id="song" preload="auto" loop src="audio/song.mp3"></audio>
+<audio id="song" preload="auto" loop src="audio/song.mp3?v=dhooli"></audio>
 <button id="music" aria-label="Pause music" title="Music">♪</button>
 
 <!-- ============ Hero ============ -->
@@ -423,9 +430,17 @@ footer p{opacity:.9}
     <div class="hi dev">मांगलिक कार्यक्रम</div>
     <svg class="divider" aria-hidden="true"><use href="#lotus"/></svg>
     <h2>The Celebrations</h2>
-    <p>All events at Forest Nest Farm Stay, Dehradun</p>
   </div>
   <div class="events" id="events"></div>
+  <div class="venue box ornate reveal">
+    <div class="hi dev">विवाह स्थल</div>
+    <h3>The Venue</h3>
+    <svg class="divider" aria-hidden="true"><use href="#lotus"/></svg>
+    <p class="vn">Forest Nest Farm Stay</p>
+    <p class="vc">Dehradun, Uttarakhand</p>
+    <p class="vs">All celebrations are here<span class="hi">सभी कार्यक्रम यहीं होंगे</span></p>
+    <div class="acts"><a class="btn" id="mapBtn" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get Directions</a></div>
+  </div>
 </section>
 
 <!-- ============ Contact & Share ============ -->
@@ -482,13 +497,13 @@ const MAP = "https://share.google/oefbPchd8oPzTWu4S";
 const SITE = location.href.split("#")[0].split("?")[0];
 
 const EVENTS = [
-  {cls:"cocktail", vid:"motion/cocktail.mp4", poster:"motion/cocktail-poster.webp", hi:"कॉकटेल संध्या", name:"Cocktail Evening", d:"2", mon:"Mar",
+  {cls:"cocktail", vid:"motion/cocktail.mp4", poster:"motion/cocktail-poster.webp", hi:"न्यूतेर", name:"Cocktail Evening", d:"2", mon:"Mar",
    day:"Tuesday, 2 March 2027", time:"7:00 PM onwards", start:"20270302T190000", end:"20270302T233000"},
   {cls:"haldi", vid:"motion/haldi.mp4", poster:"motion/haldi-poster.webp", hi:"हल्दी", name:"Haldi", d:"3", mon:"Mar",
    day:"Wednesday, 3 March 2027", time:"10:00 AM onwards", start:"20270303T100000", end:"20270303T140000"},
   {cls:"vivah", vid:"motion/vivah.mp4", poster:"motion/vivah-poster.webp", hi:"शुभ विवाह", name:"Wedding", d:"3", mon:"Mar",
    day:"Wednesday, 3 March 2027", time:"8:00 PM onwards", start:"20270303T200000", end:"20270304T040000"},
-  {cls:"vidaai", img:"art/vidaai.webp", hi:"तारों की छाँव में विदाई", name:"Vidaai", d:"4", mon:"Mar",
+  {cls:"vidaai", vid:"motion/vidaai.mp4", poster:"motion/vidaai-poster.webp", hi:"तारों की छाँव में विदाई", name:"Vidaai", d:"4", mon:"Mar",
    day:"Thursday, 4 March 2027", time:"4:00 AM", start:"20270304T040000", end:"20270304T050000"}
 ];
 
@@ -512,15 +527,12 @@ const box = document.getElementById("events");
 EVENTS.forEach((e,i)=>{
   const el = document.createElement("article");
   el.className = "ev reveal " + e.cls;
-  const art = e.img ? `<img src="${e.img}" alt="${e.name} painting" loading="lazy" decoding="async">`
-    : `<video class="loop" muted playsinline loop preload="none" poster="${e.poster}" data-src="${e.vid}" aria-label="${e.name} painting"></video>`;
-  el.innerHTML = `<div class="pic mini">${art}
+  el.innerHTML = `<div class="pic mini"><video class="loop" muted playsinline loop preload="none" poster="${e.poster}" data-src="${e.vid}" aria-label="${e.name} painting"></video>
       <div class="badge"><b>${e.d}</b><span>${e.mon}</span></div></div>
     <div class="body"><div class="hi dev">${e.hi}</div><h3>${e.name}</h3>
       <svg class="divider" aria-hidden="true"><use href="#lotus"/></svg>
-      <div class="day">${e.day}</div><div class="time">${e.time}</div><div class="where">${VENUE}</div>
+      <div class="day">${e.day}</div><div class="time">${e.time}</div>
       <div class="acts">
-        <a class="btn line" href="${MAP}" target="_blank" rel="noopener" title="Directions"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Map</a>
         <a class="btn line" href="${gcal(e)}" target="_blank" rel="noopener" title="Add to Google Calendar"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Google</a>
         <button class="btn line" data-i="${i}" title="Add to Apple / Outlook calendar"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Apple</button>
       </div></div>`;
@@ -544,6 +556,7 @@ Mrs. Sunita Rawat & Mr. Devender Singh Rawat invite you to the wedding of their 
 📞 Devender Singh Rawat – 95820 58600
 
 सादर आमंत्रण – ${SITE}`;
+document.getElementById("mapBtn").href = MAP;
 document.getElementById("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(wa);
 
 /* Countdown to wedding */
